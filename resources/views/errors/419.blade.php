@@ -1,0 +1,12 @@
+@extends('layouts.app')
+
+@section('title', '419 - Session expired')
+
+@section('content')
+<div class="mx-auto max-w-md py-16 text-center">
+    <p class="mb-2 font-mono text-sm font-semibold tracking-[0.2em] text-danger">SESSION EXPIRED</p>
+    <h1 class="mb-3 font-heading text-5xl font-bold text-ink">419</h1>
+    <p class="mb-7 text-base text-ink-75">{{ __('fixnear.errors.session_expired') }}</p>
+    <a href="{{ route('login') }}" class="inline-flex rounded-[var(--radius-btn)] bg-signal-lime px-6 py-2.5 font-semibold text-[#202820] transition-colors hover:bg-[#e3ee83]">Sign in again</a>
+</div>
+@endsection

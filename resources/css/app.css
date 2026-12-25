@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+@import '@fontsource/manrope';
+@import '@fontsource/ibm-plex-mono';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Manrope', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Manrope', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        'Liberation Mono', 'Courier New', monospace;
+
+    /* FixNear identity palette adapted for a dark-first interface. */
+    --color-paper: #EEECE4;
+    --color-page: #202820;
+    --color-ink: #EEECE4;
+    --color-field-green: #365B49;
+    --color-signal-lime: #D6E65A;
+    --color-surface: #29352D;
+    --color-elevated: #344238;
+    --color-input: #1A221C;
+    --color-muted: #AAB3A8;
+    --color-line: #465349;
+    --color-danger: #D98275;
+    --color-info: #91AEB6;
+    --color-ink-75: rgba(238, 236, 228, 0.74);
+
+    --radius-card: 10px;
+    --radius-btn: 7px;
+}
+
+:root {
+    color-scheme: dark;
+    background: var(--color-page);
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    background: var(--color-page);
+}
+
+body {
+    min-height: 100vh;
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    color: #202820;
+    background: var(--color-signal-lime);
+}
+
+.text-ink { color: var(--color-ink); }
+.text-ink-75 { color: var(--color-ink-75); }
+.text-field-green { color: #91B69F; }
+.text-signal-lime { color: var(--color-signal-lime); }
+.text-danger { color: var(--color-danger); }
+.text-info { color: var(--color-info); }
+.text-muted { color: var(--color-muted); }
+.bg-paper { background-color: var(--color-page); }
+.bg-surface { background-color: var(--color-surface); }
+.bg-elevated { background-color: var(--color-elevated); }
+.bg-input { background-color: var(--color-input); }
+.bg-field-green { background-color: var(--color-field-green); }
+.bg-signal-lime { background-color: var(--color-signal-lime); }
+.bg-danger { background-color: var(--color-danger); }
+.border-line { border-color: var(--color-line); }
+.border-danger { border-color: var(--color-danger); }
+.ring-signal-lime:focus { --tw-ring-color: var(--color-signal-lime); }
+
+.font-sans { font-family: var(--font-sans); }
+.font-heading { font-family: var(--font-heading); }
+.font-mono { font-family: var(--font-mono); }
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input,
+select,
+textarea {
+    accent-color: var(--color-signal-lime);
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    transition-property: color, background-color, border-color, box-shadow, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+}
+
+button:disabled,
+[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.58;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-signal-lime);
+    outline-offset: 2px;
+}
+
+img {
+    max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
